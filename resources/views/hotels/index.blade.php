@@ -21,7 +21,17 @@
                 <td>{{ $hotel->total_table }}</td>
 
                 <td>{{ $hotel->address }}</td>
-                <td>{{ $hotel->items->count() }} Items</td>
+                <td>
+    @if($hotel->items->isNotEmpty())
+        <ul style="margin: 0; padding-left: 15px;">
+            @foreach($hotel->items as $item)
+                <li>{{ $item->name }}</li>
+            @endforeach
+        </ul>
+    @else
+        <small>No items</small>
+    @endif
+</td>
                 <td>
                     <a href="{{ route('hotels.edit', $hotel->id) }}">Edit</a>
 

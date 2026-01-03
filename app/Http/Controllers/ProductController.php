@@ -66,6 +66,7 @@ class ProductController extends Controller
 
 
 
+
             'category_id' => 'required|exists:cat,id',
             'stock_status' => 'required|in:in_stock,out_of_stock,pre_order',
             'sale_ends_at' => 'required'
